@@ -68,3 +68,25 @@ export const createTask = async (req: Request, res: Response) => {
     res.status(500).send({ message: "while creating task" });
   }
 };
+
+export const updateTaskStatus = async (req: Request, res: Response) => {
+  const { taskId } = req.params;
+  const { status } = req.body;
+
+  try {
+    const updatedTask = await prisma.task.update({
+      where: {
+        id: Number(taskId),
+      },
+      data: {
+        status: status,
+      }
+    });
+
+    console.log("updated Task successfuly")
+    res.json(updatedTask);
+  } catch (err) {
+    console.log("updating task", err);
+    return res.status(500).json({ message: "while updating task " });
+  }
+};
