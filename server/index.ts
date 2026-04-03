@@ -6,11 +6,11 @@ import helmet from "helmet";
 import morgan from "morgan";
 
 /* ROUTE IMPORTS */
-
-
 import projectRoutes from "./src/routes/projectRoute";
 import taskRoutes from "./src/routes/taskRoute";
-
+import searchRoutes from "./src/routes/searchRoute"
+import userRoutes from "./src/routes/userRoutes"
+import teamRoutes from "./src/routes/teamRoutes"
 
 
 /* CONFIGURATIONS */
@@ -29,6 +29,10 @@ app.use(cors());
 
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
+
+app.use("/search", searchRoutes)
+app.use("/users", userRoutes);
+app.use("/teams", teamRoutes);
 
 
 const port = Number(process.env.PORT) || 5000;
