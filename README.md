@@ -7,7 +7,7 @@ Enterprise-grade documentation for the Full Stack CRM project.
 A modern CRM/task management platform built with:
 - Backend: Node.js + TypeScript + Express
 - Database ORM: Prisma + PostgreSQL
-- Database modeling: Prisma schema with User, Team, Project, Task, Assignment, Attachments, Comments
+- Database modeling: Prisma schema with User, Team, Project, Task
 - Security middleware: Helmet, CORS, Morgan logging
 
 > Note: frontend source is not available in this repository (`frontend/.next` generated build artifacts only).
